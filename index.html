@@ -94,6 +94,21 @@
 						const exec_clr = Module.cwrap('exec_clr', null);
 						const exec_ldp = Module.cwrap('exec_ldp', null, ['array', 'number']);
 						const exec_ram_dump = Module.cwrap('exec_ram_dump', null, ['string']);
+						const exec_resize = Module.cwrap('exec_resize', null, ['number', 'number']);
+						let resizeTimer;
+						const resizeCanvas = () => {
+							const canvas = document.getElementById("canvas");
+							if (!canvas) return;
+							const rect = canvas.getBoundingClientRect();
+							const dpr = window.devicePixelRatio || 1;
+							const w = Math.max(1, Math.round(rect.width * dpr));
+							const h = Math.max(1, Math.round(rect.height * dpr));
+							exec_resize(w, h);
+						};
+						window.addEventListener("resize", () => {
+							clearTimeout(resizeTimer);
+							resizeTimer = setTimeout(resizeCanvas, 100);
+						});
 						let input = document.getElementById("input"),
 						sh_btns = document.querySelectorAll("#sh_btn"),
 						pr_btns = document.querySelectorAll("#pr_btn"),
